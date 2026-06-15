@@ -1,0 +1,24 @@
+server:
+  port: 18080
+
+spring:
+  application:
+    name: user-management
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:file:./data/user_management;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  sql:
+    init:
+      mode: always
+
+mybatis:
+  mapper-locations: classpath:/mappers/*.xml
+  type-aliases-package: com.example.usermanagement.entity
+  configuration:
+    map-underscore-to-camel-case: true
